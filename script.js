@@ -87,6 +87,31 @@
       ],
       stack: ['FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Apache Kafka', 'PySpark', 'Microsoft Fabric', 'Redis', 'Docker', 'Power BI', 'DAX']
     },
+    'technical-rag': {
+      label: '04 / RETRIEVAL-AUGMENTED GENERATION · 2026',
+      title: 'Technical Document Q&A — Guarded RAG System',
+      intro: 'A local-first document question-answering prototype that retrieves evidence from technical PDFs and produces cited answers, or refuses when the available passages are not sufficiently relevant.',
+      repo: 'https://github.com/akshitjoshi101/technical-document-qa-rag',
+      metrics: [['20 + 20', 'Dense and BM25 candidate passages retrieved'], ['RRF', 'Reciprocal Rank Fusion combines rankings'], ['Top 5', 'Cross-encoder reranked passages'], ['1 rewrite', 'Maximum query rewrite before refusal']],
+      sections: [
+        {title: 'Ingestion and retrieval', items: [
+          'Built a PDF ingestion pipeline with PyMuPDF, page-aware text cleaning, and configurable chunking (900 characters with 150-character overlap).',
+          'Generated local embeddings with FastEmbed and BAAI/bge-small-en-v1.5, then indexed document chunks in ChromaDB.',
+          'Combined dense vector retrieval with BM25 keyword search, fused the rankings using Reciprocal Rank Fusion, and reranked candidates with a local cross-encoder.'
+        ]},
+        {title: 'Guarded answer workflow', items: [
+          'Orchestrated the workflow with LangGraph: input filtering, retrieval, relevance checks, one query rewrite, answer generation, citation validation, and an optional grounding judge.',
+          'Designed refusal behavior for insufficient evidence and error handling so unsupported responses are not presented as grounded answers.',
+          'Built a FastAPI web interface with registration/login, PDF upload and management, cited answers, retrieved source chunks, and per-user document scoping.'
+        ]},
+        {title: 'Evaluation and implementation notes', items: [
+          'Included a labelled evaluation dataset and retrieval metrics such as Precision@K, Recall@K, Hit@K, and MRR, plus a pytest test suite.',
+          'Embeddings and reranking run locally after model download; answer generation uses a configurable OpenAI-compatible LLM API. This is a local-first prototype, not a fully offline LLM application.',
+          'Documented security boundaries and limitations; it is intended for local demonstration rather than production deployment.'
+        ]}
+      ],
+      stack: ['Python', 'FastAPI', 'LangGraph', 'ChromaDB', 'FastEmbed', 'BGE-small', 'BM25', 'RRF', 'Cross-Encoder', 'PyMuPDF', 'SQLite', 'pytest']
+    },
     setu: {
       label: '03 / NATURAL LANGUAGE PROCESSING · 2026—PRESENT',
       title: 'Setu — French-to-Hindi Semantic Translation Pipeline',
@@ -115,7 +140,7 @@
       <div class="dialog-metrics">${project.metrics.map(([value, label]) => `<div class="dialog-metric"><strong>${value}</strong><span>${label}</span></div>`).join('')}</div>
       ${project.sections.map(section => `<section class="dialog-section"><h3>${section.title}</h3><ul>${section.items.map(item => `<li>${item}</li>`).join('')}</ul></section>`).join('')}
       <section class="dialog-section"><h3>Technology stack</h3><div class="dialog-technology">${project.stack.map(tech => `<span>${tech}</span>`).join('')}</div></section>
-      <div class="dialog-footer"><a href="mailto:akshitjoshi101@gmail.com?subject=Question%20about%20your%20portfolio%20project">Discuss this project ↗</a><button type="button" data-close-dialog>Close</button></div>`;
+      <div class="dialog-footer"><a href="mailto:akshitjoshi101@gmail.com?subject=Question%20about%20your%20portfolio%20project">Discuss this project ↗</a>${project.repo ? `<a href="${project.repo}" target="_blank" rel="noopener noreferrer">View source on GitHub ↗</a>` : ""}<button type="button" data-close-dialog>Close</button></div>`;
   }
   document.querySelectorAll('[data-project]').forEach(button => button.addEventListener('click', () => {
     const detail = projectDetails[button.dataset.project];
