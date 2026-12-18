@@ -38,3 +38,25 @@ a{color:inherit;text-decoration:none}button{font:inherit}button,a{-webkit-tap-hi
 .rag-fusion{margin-top:15px;background:#284c3b;color:#e8f1df;border-color:#284c3b}
 .rag-answer{margin-top:14px;width:76%;display:flex;justify-content:space-between;background:#d5e7c5;border-color:#85a779}
 .rag-answer span{font-size:16px}
+
+/* Refined technical RAG project artwork */
+.art-rag{background:linear-gradient(145deg,#e6eee2 0%,#cbdccf 100%);color:#244b3a}
+.art-rag:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#426b5010 1px,transparent 1px),linear-gradient(90deg,#426b5010 1px,transparent 1px);background-size:25px 25px}
+.rag-visual{position:relative;z-index:1;width:min(100%,390px);margin:27px auto 0;display:flex;flex-direction:column;align-items:stretch;gap:13px}
+.rag-step,.rag-branch{position:relative;border:1px solid #9bb4a1;background:#f8faf5;box-shadow:5px 6px 0 #426b5018;padding:12px 15px;display:flex;flex-direction:column;gap:5px}
+.rag-query,.rag-answer{width:78%;align-self:center}
+.rag-step-no,.rag-branch .rag-step-no{font-family:ui-monospace,Consolas,monospace;font-size:8px;letter-spacing:1.2px;font-weight:800;color:#668273}
+.rag-step strong,.rag-branch strong{font-size:14px;letter-spacing:-.25px;color:#203d30}
+.rag-symbol{position:absolute;right:14px;top:16px;font-size:18px;font-weight:700;color:#5c9471}
+.rag-branches{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rag-branch{min-height:83px}
+.rag-branch small{font-size:9px;color:#74877b}
+.rag-branch:nth-child(2){background:#f4f3e8}
+.rag-fusion{align-items:center;background:#294d3b;border-color:#294d3b;color:#edf4e9;text-align:center}
+.rag-fusion .rag-step-no{color:#b6d0b9}
+.rag-fusion strong{color:#fff}
+.rag-answer{background:#d7e8c9;border-color:#91ad84}
+.rag-answer .rag-symbol{color:#426d45}
+.dialog-footer{flex-wrap:wrap}
+.dialog-footer a{white-space:nowrap}
+@media(max-width:600px){.rag-visual{max-width:340px;margin-top:24px}.rag-branch{padding:10px}.rag-branch strong{font-size:12px}}
