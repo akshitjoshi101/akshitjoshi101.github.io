@@ -142,13 +142,19 @@
       <section class="dialog-section"><h3>Technology stack</h3><div class="dialog-technology">${project.stack.map(tech => `<span>${tech}</span>`).join('')}</div></section>
       <div class="dialog-footer"><a href="mailto:akshitjoshi101@gmail.com?subject=Question%20about%20your%20portfolio%20project">Discuss this project ↗</a>${project.repo ? `<a href="${project.repo}" target="_blank" rel="noopener noreferrer">View source on GitHub ↗</a>` : ""}<button type="button" data-close-dialog>Close</button></div>`;
   }
-  document.querySelectorAll('[data-project]').forEach(button => button.addEventListener('click', () => {
+  document.addEventListener('click', event => {
+    const button = event.target.closest('[data-project]');
+    if (!button) return;
     const detail = projectDetails[button.dataset.project];
-    if (!detail || !dialog || !dialogContent) return;
+    if (!detail) return;
+    if (!dialog || !dialogContent || typeof dialog.showModal !== 'function') {
+      if (detail.repo) window.open(detail.repo, '_blank', 'noopener,noreferrer');
+      return;
+    }
     dialogContent.innerHTML = createCaseMarkup(detail);
     dialog.showModal();
     dialogClose?.focus();
-  }));
+  });
   dialogClose?.addEventListener('click', () => dialog?.close());
   dialogContent?.addEventListener('click', event => {
     if (event.target.closest('[data-close-dialog]')) dialog?.close();
